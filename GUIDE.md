@@ -66,4 +66,10 @@ Note: "Anyone" access ka matlab hai signal bhejne wala page script ko chala sakt
 ## Test steps
 1. **Nayi row test:** Links Sheet mein ek test row add karo (reel_number 99, tool_name "Test Tool", url koi bhi), page refresh karo — Test Tool sab se upar nazar aana chahiye. Phir wo row delete kar do.
 2. **Click test:** Page par kisi tool ka button dabao, phir Clicks Sheet kholo — us tool ka count barha hona chahiye. (Pehle counter ke one-time steps poore hon.)
-3. **Mobile test:** Phone ke Chrome mein https://sahi-ai-tools-links.vercel.app kholo — search bar, cards aur neeche Install wala banner nazar aana chahiye. Search mein "prism" likho, sirf Prism wala card rehna chahiye.
+3. **Mobile test:** Phone ke Chrome mein https://sahi-ai-tools-links.vercel.app kholo — search bar aur cards nazar aane chahiye, aur Chrome apna native install banner dikha sakta hai. Search mein "prism" likho, sirf Prism wala card rehna chahiye.
+
+## App install kaise hota hai
+- Page ka apna koi install banner nahi hai. Android Chrome mein page khulne par **Chrome khud apna native install banner** dikhata hai (jab browser ko lage ke user install kar sakta hai). Wahan se Install dabane par home screen par Sahi AI Tools ka icon ban jata hai.
+- Backup ke tor par header mein ek chhota **Install** button bhi hai. Ye sirf tab nazar aata hai jab install mumkin ho; dabane par wohi Chrome wala install prompt khulta hai. App install ho jaye to button khud chhup jata hai.
+- Instagram ke andar wale browser mein install nahi hota. Wahan page ke upar "Chrome mein kholo" ki hidayat aati hai — ⋮ menu → Open in Chrome. Phir Chrome mein native banner aayega.
+- iPhone Safari mein header ke neeche chhoti si line aati hai: Share → Add to Home Screen.

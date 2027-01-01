@@ -14,64 +14,65 @@
 <meta name="apple-mobile-web-app-title" content="Sahi AI">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:#f2f2f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:560px;margin:0 auto;padding:36px 18px 48px}
-.logo{width:92px;height:92px;margin:0 auto 16px;border-radius:26px;background:#0a0a0f;border:1px solid #26262e;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 42px rgba(139,92,246,.35)}
-.logo .ai{font-size:38px;font-weight:900;background:linear-gradient(100deg,#38bdf8,#a78bfa 55%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
-.logo .sahi{font-size:11px;font-weight:800;letter-spacing:5px;color:#e5e5ea;margin-top:5px;padding-left:5px}
-h1{text-align:center;font-size:27px;font-weight:900}
-.tag{text-align:center;color:#a7a7b3;font-size:15px;line-height:1.55;margin:9px 8px 20px}.tag b{color:#e5e5ea}
-.insta{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:#fff;font-weight:800;font-size:16px;padding:15px;border-radius:16px;background:linear-gradient(100deg,#38bdf8,#8b5cf6 55%,#ec4899);box-shadow:0 8px 26px rgba(139,92,246,.35)}
-.search{position:sticky;top:10px;z-index:20;margin:18px 0 4px}
-.search input{width:100%;padding:15px 16px 15px 46px;border-radius:16px;border:1px solid #2b2b36;background:#101016 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a78bfa' stroke-width='2.4'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 15px center;color:#f2f2f5;font-size:16px;outline:none}
-.search input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+body{background:#0a0a0c;color:#f2f2f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 44px}
+.ig-strip{display:none;align-items:center;gap:10px;background:#131318;border:1px solid #26262f;border-radius:12px;padding:9px 12px;margin-bottom:12px;font-size:12.5px;line-height:1.45;color:#c9c9d4}
+.ig-strip.show{display:flex}
+.ig-strip .ig-text{flex:1;min-width:0}
+.ig-strip b{color:#fff}
+.ig-strip button{flex:none;border:1px solid #33333f;background:#1b1b22;color:#f2f2f5;font-weight:700;font-size:12.5px;padding:7px 11px;border-radius:9px;cursor:pointer}
+header{display:flex;align-items:center;gap:12px}
+header img.logo{width:46px;height:46px;border-radius:13px;flex:none;border:1px solid #26262f}
+.head-text{flex:1;min-width:0}
+h1{font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.2px}
+.tag{color:#9a9aa8;font-size:13px;line-height:1.4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.follow{flex:none;text-decoration:none;color:#f2f2f5;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;background:#16161d;border:1px solid #2c2c38}
+.follow:active{background:#1e1e28}
+.search{position:sticky;top:0;z-index:20;margin:14px -16px 0;padding:8px 16px;background:#0a0a0c}
+.search input{width:100%;padding:12px 14px 12px 42px;border-radius:13px;border:1px solid #26262f;background:#121218 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239a9aa8' stroke-width='2.4'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center;color:#f2f2f5;font-size:16px;outline:none}
+.search input:focus{border-color:#4b4b5c}
 .search input::placeholder{color:#7c7c8c}
-.count{color:#7c7c8c;font-size:12.5px;text-align:center;margin-top:8px}
-.card{background:#0d0d13;border:1px solid #23232e;border-radius:20px;padding:20px 18px 14px;margin-top:18px}
-.card h2{font-size:19px;font-weight:850;line-height:1.3}
+.count{color:#7c7c8c;font-size:12px;margin:6px 2px 0}
+.card{background:#101014;border:1px solid #22222b;border-radius:16px;padding:16px 16px 6px;margin-top:14px}
+.card h2{font-size:16.5px;font-weight:750;line-height:1.35;letter-spacing:-.1px}
 .badges{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
-.kw{font-size:11.5px;font-weight:900;letter-spacing:1.4px;color:#0b0b10;background:linear-gradient(100deg,#38bdf8,#a78bfa,#f472b6);padding:4px 10px;border-radius:999px}
-.reel{font-size:11.5px;font-weight:900;letter-spacing:1.2px;color:#cfcfe0;border:1px solid #2b2b36;background:#14141c;padding:3px 10px;border-radius:999px}
-.age{font-size:11.5px;font-weight:900;color:#fca5a5;border:1px solid #7f1d1d;background:#1c0a0a;padding:3px 9px;border-radius:999px}
-.note{color:#9a9aa8;font-size:13.5px;line-height:1.55;margin-top:10px}
-.tool{display:flex;align-items:center;gap:12px;background:#14141c;border:1px solid #262633;border-radius:14px;padding:13px 14px;margin-top:9px}
-.tool .info{flex:1;min-width:0}.tool .t{font-weight:750;font-size:15.5px;line-height:1.35}
+.kw,.reel{font-size:11px;font-weight:700;letter-spacing:.8px;color:#c9c9d4;background:#1a1a22;border:1px solid #2a2a36;padding:3px 9px;border-radius:999px}
+.age{font-size:11px;font-weight:700;color:#fca5a5;border:1px solid #5b2323;background:#1a0e0e;padding:3px 8px;border-radius:999px}
+.note{color:#9a9aa8;font-size:13px;line-height:1.55;margin-top:10px}
+.tool{display:flex;align-items:center;gap:12px;border-top:1px solid #1e1e27;padding:12px 0}
+.tool .info{flex:1;min-width:0}.tool .t{font-weight:700;font-size:15px;line-height:1.35}
 .tool .d{display:block;color:#9a9aa8;font-size:12.5px;margin-top:2px;line-height:1.45}
-.tool a.btn{flex:none;text-decoration:none;color:#fff;font-weight:850;font-size:14px;padding:11px 16px;border-radius:12px;background:linear-gradient(100deg,#38bdf8,#8b5cf6 55%,#ec4899)}
+.tool a.btn{flex:none;text-decoration:none;color:#fff;font-weight:800;font-size:13.5px;padding:9px 15px;border-radius:11px;background:linear-gradient(100deg,#38bdf8,#8b5cf6 55%,#ec4899)}
 .tool a.btn:active{transform:scale(.97)}
-.empty{display:none;text-align:center;color:#9a9aa8;padding:34px 10px;font-size:15px;line-height:1.6}
-.foot{text-align:center;color:#6d6d7c;font-size:13px;line-height:1.7;margin-top:34px}.foot a{color:#a7a7b3}
-.install-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:536px;margin:0 auto;background:linear-gradient(120deg,#12121c,#171126 60%,#1d1020);border:1px solid #3b2f5e;border-radius:18px;padding:14px 42px 14px 14px;box-shadow:0 14px 44px rgba(0,0,0,.65),0 0 30px rgba(139,92,246,.28);display:none;align-items:center;gap:13px}
-.install-banner.show{display:flex}
-.install-banner img{width:52px;height:52px;border-radius:14px;flex:none}
-.install-banner .ib-text{flex:1;min-width:0}
-.install-banner .ib-title{font-weight:850;font-size:15.5px;line-height:1.35}
-.install-banner .ib-sub{color:#b9b9c9;font-size:13px;line-height:1.5;margin-top:3px}
-.install-banner .ib-btn{flex:none;border:0;cursor:pointer;color:#fff;font-weight:850;font-size:14.5px;padding:12px 17px;border-radius:13px;background:linear-gradient(100deg,#38bdf8,#8b5cf6 55%,#ec4899)}
-.install-banner .ib-close{position:absolute;top:6px;right:8px;border:0;background:none;color:#8b8b9c;font-size:19px;cursor:pointer;padding:6px}
-body.has-banner .wrap{padding-bottom:150px}
+.empty{display:none;text-align:center;color:#9a9aa8;padding:34px 10px;font-size:14.5px;line-height:1.6}
+.foot{text-align:center;color:#6d6d7c;font-size:12.5px;line-height:1.7;margin-top:30px}.foot a{color:#a7a7b3}
+.install-btn{flex:none;border:1px solid #f2f2f5;cursor:pointer;color:#0a0a0c;background:#f2f2f5;font-weight:800;font-size:13px;padding:8px 13px;border-radius:999px}
+.install-btn:active{background:#d8d8e2}
+.install-btn[hidden]{display:none}
+.ios-hint{display:none;color:#9a9aa8;font-size:12.5px;line-height:1.5;margin-top:10px}
+.ios-hint.show{display:block}
 </style></head><body>
 <div class="wrap">
-<div class="logo"><div class="ai">AI</div><div class="sahi">SAHI</div></div>
-<h1>Sahi AI Tools</h1>
-<p class="tag"><b>Daily AI tools &amp; tech videos</b><br>Har reel ke links yahan — tool dhoondo, link kholo.</p>
-<a class="insta" href="https://www.instagram.com/sahi.ai.tools/" target="_blank" rel="noopener">Instagram par follow karo — @sahi.ai.tools</a>
+<div class="ig-strip" id="igStrip">
+  <div class="ig-text"><b>Chrome mein kholo</b> — upar <b>⋮</b> menu dabao, phir <b>Open in Chrome</b> chuno. Wahan app install bhi ho jayegi.</div>
+  <button id="igCopy" type="button">Link copy karo</button>
+</div>
+<header>
+  <img class="logo" src="/icon-192.png" alt="Sahi AI Tools logo">
+  <div class="head-text">
+    <h1>Sahi AI Tools</h1>
+    <p class="tag">Roz AI tools ke links</p>
+  </div>
+  <button class="install-btn" id="installBtn" type="button" hidden>Install</button>
+  <a class="follow" href="https://www.instagram.com/sahi.ai.tools/" target="_blank" rel="noopener">Follow</a>
+</header>
+<p class="ios-hint" id="iosHint">iPhone par app lagani hai to Safari mein <b>Share</b> dabao, phir <b>Add to Home Screen</b> chuno.</p>
 <div class="search"><input id="q" type="search" placeholder="Tool, keyword ya reel number dhoondo…" autocomplete="off"></div>
 <div class="count" id="count"></div>
 <div id="list"></div>
 <div class="empty" id="empty">Is naam ka koi tool nahi mila.<br>Doosra lafz likh kar dekho, ya keyword likho — jaise ANIMATE, PRISM, GPU.</div>
 <p class="foot">Roz nayi AI tool ki video — <a href="https://www.instagram.com/sahi.ai.tools/" target="_blank" rel="noopener">@sahi.ai.tools</a><br>Links free tools ke hain, limits aur pricing waqt ke sath badal sakte hain.</p>
 </div>
-<div class="install-banner" id="installBanner" role="dialog" aria-label="App install karo">
-  <img src="/icon-192.png" alt="Sahi AI Tools">
-  <div class="ib-text">
-    <div class="ib-title">Sahi AI Tools app install karo</div>
-    <div class="ib-sub" id="installSub">Saare links home screen par — ek tap mein khul jayenge.</div>
-  </div>
-  <button class="ib-btn" id="installBtn" type="button">Install karo</button>
-  <button class="ib-close" id="installClose" type="button" aria-label="Band karo">×</button>
-</div>
-
 <script>
 (function () {
   if ('serviceWorker' in navigator) {
@@ -80,77 +81,96 @@ body.has-banner .wrap{padding-bottom:150px}
     });
   }
 
-  var banner = document.getElementById('installBanner');
-  var btn = document.getElementById('installBtn');
-  var sub = document.getElementById('installSub');
-  var close = document.getElementById('installClose');
-  var deferredPrompt = null;
-
-  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (isStandalone) return;
-  try { if (sessionStorage.getItem('installBannerDismissed') === '1') return; } catch (e) {}
-
   var ua = navigator.userAgent || '';
   var isInApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|Twitter|Snapchat|musical_ly|BytedanceWebview/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/i.test(ua);
   var isIOSSafari = isIOS && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var PAGE_URL = 'https://sahi-ai-tools-links.vercel.app';
 
-  function show() {
-    banner.classList.add('show');
-    document.body.classList.add('has-banner');
-  }
-  function hide() {
-    banner.classList.remove('show');
-    document.body.classList.remove('has-banner');
-  }
-
-  if (isInApp) {
-    sub.textContent = 'Install karne ke liye ye page Chrome ya Safari mein kholo — Instagram ke andar install nahi hota.';
-    btn.textContent = 'Link copy karo';
-    btn.addEventListener('click', function () {
-      var url = 'https://sahi-ai-tools-links.vercel.app';
+  // Instagram in-app browser: upar patli strip mein Chrome ki hidayat
+  if (isInApp && !isStandalone) {
+    var strip = document.getElementById('igStrip');
+    var copyBtn = document.getElementById('igCopy');
+    strip.classList.add('show');
+    copyBtn.addEventListener('click', function () {
+      function done() { copyBtn.textContent = 'Copy ho gaya ✓'; }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () {
-          btn.textContent = 'Copy ho gaya ✓';
-        }).catch(function () { sub.textContent = url; });
-      } else {
-        sub.textContent = url;
-      }
-    });
-  } else if (isIOSSafari) {
-    sub.textContent = 'Neeche Share button dabao, phir “Add to Home Screen” chuno — app home screen par aa jayegi.';
-    btn.style.display = 'none';
-  } else if (isIOS) {
-    sub.textContent = 'Install karne ke liye ye page Safari mein kholo, phir Share → “Add to Home Screen”.';
-    btn.style.display = 'none';
-  } else {
-    btn.addEventListener('click', function () {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function (choice) {
-          if (choice && choice.outcome === 'accepted') hide();
-          deferredPrompt = null;
+        navigator.clipboard.writeText(PAGE_URL).then(done).catch(function () {
+          copyBtn.textContent = PAGE_URL;
         });
       } else {
-        sub.textContent = 'Browser ke menu (⋮) mein “Install app” ya “Add to Home screen” dabao.';
+        copyBtn.textContent = PAGE_URL;
       }
     });
+    return; // in-app browser mein Install button nahi, strip hi kaafi hai
   }
 
+  if (isStandalone) return; // app pehle se installed hai, button nahi
+
+  // iOS Safari par beforeinstallprompt aata hi nahi — chhoti si hidayat dikha do
+  if (isIOSSafari) {
+    document.getElementById('iosHint').classList.add('show');
+    return;
+  }
+
+  var installBtn = document.getElementById('installBtn');
+  var deferredPrompt = null;
+
+  // preventDefault NAHI karna: Chrome apna native install banner khud dikhayega.
+  // Event sirf backup ke tor par save hai taake header wala Install button prompt() chala sake.
   window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault();
     deferredPrompt = e;
-    if (!isInApp && !isIOS) show();
+    installBtn.hidden = false;
+    // Agar user Chrome ke native banner se install kar le to button chhupa do.
+    // Dismiss kar de to button rehne do — click par prompt() dobara try hoga.
+    if (e.userChoice && e.userChoice.then) {
+      e.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') {
+          deferredPrompt = null;
+          installBtn.hidden = true;
+        }
+      }).catch(function () {});
+    }
   });
 
-  window.addEventListener('appinstalled', hide);
-
-  close.addEventListener('click', function () {
-    hide();
-    try { sessionStorage.setItem('installBannerDismissed', '1'); } catch (e) {}
+  installBtn.addEventListener('click', function () {
+    if (!deferredPrompt) { installBtn.hidden = true; return; }
+    var evt = deferredPrompt;
+    installBtn.disabled = true;
+    try {
+      evt.prompt();
+    } catch (err) {
+      // Event pehle hi istemal ho chuka hai (maslan native banner dismiss ke baad
+      // Chrome dobara prompt na de) — button chhupa do, user ko error nahi dikhana.
+      deferredPrompt = null;
+      installBtn.hidden = true;
+      installBtn.disabled = false;
+      return;
+    }
+    // prompt() ke baad event dobara istemal nahi hota, is liye choice jo bhi ho
+    // button chhupa do. Accepted ho to appinstalled bhi aayega.
+    if (evt.userChoice && evt.userChoice.then) {
+      evt.userChoice.then(function () {
+        deferredPrompt = null;
+        installBtn.hidden = true;
+        installBtn.disabled = false;
+      }).catch(function () {
+        deferredPrompt = null;
+        installBtn.hidden = true;
+        installBtn.disabled = false;
+      });
+    } else {
+      deferredPrompt = null;
+      installBtn.hidden = true;
+      installBtn.disabled = false;
+    }
   });
 
-  show();
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    installBtn.hidden = true;
+  });
 })();
 </script>
 
