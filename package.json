@@ -1,0 +1,1 @@
+{"name":"sahi-ai-tools-links","private":true,"scripts":{"build":"node scripts/build.mjs"},"type":"module"}

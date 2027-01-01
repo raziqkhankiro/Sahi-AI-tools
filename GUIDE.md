@@ -1,0 +1,69 @@
+# Sahi AI Tools — Links Page Guide (Roman Urdu)
+
+Live page: https://sahi-ai-tools-links.vercel.app
+Links wali Sheet: https://docs.google.com/spreadsheets/d/1L9uep5P1wSa0q8HoD4i5_o-8RN_gNbv3d6raPshO5yE/edit?usp=drivesdk
+Clicks wali private Sheet: https://docs.google.com/spreadsheets/d/1PZH4lPuKkr6B86pCTwOihBo0GlqDtxuY2ldGcAU8Lws/edit?usp=drivesdk
+GitHub repo: https://github.com/raziqkhankiro/Sahi-AI-tools
+
+## Naya link add karna (bina code ke)
+1. Links wali Sheet kholo.
+2. Sab se neeche ek nayi row bharo:
+   - `reel_number` — reel ka number (nayi reel ka agla number, jaise 10)
+   - `reel_title` — reel ka naam, jaise "Prism Download Manager — free IDM alternative"
+   - `keyword` — comment wala keyword, jaise PRISM
+   - `tool_name` — tool ka naam
+   - `description` — chhoti si line, tool kya karta hai
+   - `url` — poora link, https:// ke sath
+   - `button_text` — button par kya likha aaye, aam tor par "Kholo"
+   - `note` — reel ke baare mein khaas baat (sirf pehli row mein likhna kaafi hai)
+   - `age18` — sirf 18+ wale tools par "18+" likho, warna khaali chhoro
+3. Page refresh karo. Naya link khud aa jayega, nayi reel sab se upar dikhegi. Code chhoona nahi parega.
+
+Ek reel ke jitne tools hon, utni rows banao, reel_number aur reel_title sab mein wohi rakho.
+
+## Link badalna ya hatana
+- Badalna: Sheet mein us row ka `url` (ya naam/description) badal do, page refresh par naya dikhega.
+- Hatana: Sheet mein us row ko select karke delete kar do (row par right-click → Delete row). Page se link hat jayega.
+
+## Backup se link hatana
+Page ke andar maujooda links ka ek backup bhi rakha hai, taake Sheet kabhi load na ho to page khaali na dikhe.
+- Aam haal mein Sheet se hataya gaya link page se hat jata hai, backup sirf tab dikhta hai jab Sheet load na ho.
+- Agar koi link backup se bhi hamesha ke liye hatana hai, to code badalna parega: repo ki `index.html` mein `BACKUP` wali list se wo link hatao aur commit kar do (ya Muse ko bol do). Vercel khud dobara deploy kar dega.
+
+## Click count dekhna
+- Clicks wali private Sheet kholo (link upar hai). Har tool ki ek row hogi: `tool_name`, `reel_number`, `clicks` (kitni dafa khula), `last_click` (aakhri click ka time).
+- Ye Sheet private hai, sirf tumhein nazar aati hai. Kisi ko share mat karo.
+
+## Click counter ka tareeqa (kaise kaam karta hai)
+1. User page par kisi tool ka button dabata hai.
+2. Page peeche se sirf tool ka naam aur reel number `/api/click` ko bhejta hai. User ka naam, number, IP — kuch save nahi hota.
+3. `/api/click` (Vercel par chhota sa function, code repo mein `api/click.js`) ye signal tumhari private Sheet ke Apps Script ko bhejta hai.
+4. Apps Script (code repo mein `apps-script/Code.gs`) us tool ki row mein count ek barha deta hai aur time likh deta hai. Naya tool ho to nayi row bana deta hai.
+
+### Counter chalu karne ke one-time steps (sirf ek dafa)
+1. Clicks wali private Sheet kholo → upar menu **Extensions → Apps Script**.
+2. Wahan jo purana code hai wo hata kar repo ki `apps-script/Code.gs` file ka poora code paste karo, save karo.
+3. Upar **Deploy → New deployment** → type **Web app** chuno.
+4. **Execute as: Me** rakho, **Who has access: Anyone** rakho, Deploy dabao. Google ijazat mange to apne account se allow kar do.
+5. Jo Web app URL mile, wo copy karo.
+6. Vercel dashboard mein project `sahi-ai-tools-links` → **Settings → Environment Variables** → naam `CLICK_WEBHOOK_URL`, value wo URL, save karo.
+7. Project ko ek dafa redeploy karo (Deployments → sab se upar wali par ⋯ → Redeploy), taake naya variable lag jaye.
+8. Page par kisi tool ka button dabao, phir Clicks Sheet dekho — count aa jana chahiye.
+
+Note: "Anyone" access ka matlab hai signal bhejne wala page script ko chala sakta hai, lekin Sheet khud private rehti hai, koi use dekh ya badal nahi sakta.
+
+## Sheet public/private ka matlab
+- **Links wali Sheet** "link wala dekh sakta hai" par hai. Is mein sirf tool ke naam, description aur links hain — yehi cheezain page par sab ko nazar aati hain. Koi edit nahi kar sakta, tumhara email nazar nahi aata. Ye is liye zaroori hai taake page Sheet se links parh sake.
+- **Clicks wali Sheet** bilkul private hai, kisi ko share nahi. Counts sirf tum dekh sakte ho.
+
+## Vercel auto deploy kaise kaam karta hai
+- Page ka code GitHub repo `raziqkhankiro/Sahi-AI-tools` mein hai.
+- Vercel project ko repo se jodna hai (ek dafa ka kaam, neeche steps hain). Judne ke baad repo mein jab bhi naya commit jayega, Vercel khud page dobara deploy kar dega. Live link wohi rahega: https://sahi-ai-tools-links.vercel.app
+- Jodne ke steps: Vercel dashboard → project `sahi-ai-tools-links` → Settings → Git → Connect Git Repository → GitHub → `raziqkhankiro/Sahi-AI-tools` chuno. Production branch `main` rakho.
+- Sheet mein row add karne se deploy ki zaroorat nahi, page har dafa Sheet se taaza links parhta hai.
+- Icons repo mein text (base64) ki shakal mein hain, deploy ke waqt build script unhein asal PNG bana deta hai.
+
+## Test steps
+1. **Nayi row test:** Links Sheet mein ek test row add karo (reel_number 99, tool_name "Test Tool", url koi bhi), page refresh karo — Test Tool sab se upar nazar aana chahiye. Phir wo row delete kar do.
+2. **Click test:** Page par kisi tool ka button dabao, phir Clicks Sheet kholo — us tool ka count barha hona chahiye. (Pehle counter ke one-time steps poore hon.)
+3. **Mobile test:** Phone ke Chrome mein https://sahi-ai-tools-links.vercel.app kholo — search bar, cards aur neeche Install wala banner nazar aana chahiye. Search mein "prism" likho, sirf Prism wala card rehna chahiye.

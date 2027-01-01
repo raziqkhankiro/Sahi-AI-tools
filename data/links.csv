@@ -1,0 +1,28 @@
+reel_number,reel_title,keyword,tool_name,description,url,button_text,note,age18
+1,Claude + Blender — 5 free 3D plugins,ANIMATE,MapAnything,Photos se 3D scene banao,https://github.com/facebookresearch/map-anything,Kholo,,
+1,Claude + Blender — 5 free 3D plugins,ANIMATE,Blender MCP,Claude ko Blender se jodo,https://github.com/ahujasid/mcp-for-blender,Kholo,,
+1,Claude + Blender — 5 free 3D plugins,ANIMATE,Hunyuan3D — GitHub,Image se 3D model banao,https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1,Kholo,,
+1,Claude + Blender — 5 free 3D plugins,ANIMATE,Hunyuan3D — official site,Browser mein try karo,https://3d.hunyuan.tencent.com,Kholo,,
+1,Claude + Blender — 5 free 3D plugins,ANIMATE,UniRig,3D model ko auto-rig karo,https://github.com/VAST-AI-Research/UniRig,Kholo,,
+1,Claude + Blender — 5 free 3D plugins,ANIMATE,Poly Haven,"Free HDRIs, textures aur 3D models",https://polyhaven.com,Kholo,,
+2,Gemini Web2API — Antigravity ke sath Gemini,GUIDE,Gemini Web2API — GitHub repo,"Sophomoresty/gemini-web2api — MIT license, free",https://github.com/Sophomoresty/gemini-web2api,Kholo,"Setup: pip install httpx, phir python gemini_web2api.py — local server port 8081 par. Ye unlimited nahi hai, rate limits lagte hain.",
+3,Mirage — sirf 22 MB ka vision model,MIRAGE,Mirage — GitHub source code,cactus-compute/cactus,https://github.com/cactus-compute/cactus,Kholo,"Phone par chalta hai, bina internet ke. Install: pip install -U cactus-compute",
+3,Mirage — sirf 22 MB ka vision model,MIRAGE,Mirage — Hugging Face weights,Cactus-Compute/mirage,https://huggingface.co/Cactus-Compute/mirage,Kholo,,
+3,Mirage — sirf 22 MB ka vision model,MIRAGE,Mirage — official blog / playground,Cactus Compute ki apni post,https://cactuscompute.com/blog/mirage,Kholo,,
+4,"OpenUncensored — 85+ uncensored models, ek API",OPEN,OpenUncensored,"openuncensored.com — $5 se credits, mahina subscription nahi",https://openuncensored.com,Kholo,"Sirf 18+ ke liye, illegal use banned hai.",18+
+5,Colab GPU — Gemini plan mein chhupa bara GPU,GPU,Google Colab,Usi account se sign in karo jis par Gemini plan hai,https://colab.research.google.com/,Kholo,"Runtime → Change runtime type → G4 GPU chuno. AI Pro mein mahine ke 200 compute units, unlimited nahi.",
+5,Colab GPU — Gemini plan mein chhupa bara GPU,GPU,Colab MCP — GitHub,Claude Code ko Colab GPU use karne do,https://github.com/googlecolab/colab-mcp,Kholo,,
+6,"Free Uncensored Sites — 3 websites, free tokens",FREE,One AI API Key,"Roz 3 million free tokens, browser chat mein",https://oneaiapikey.com/uncensoredchat,Kholo,"Catch: free hissa zyada tar browser chat mein hai, limits badalte rehte hain, private cheezain in sites par mat dalna.",18+
+6,"Free Uncensored Sites — 3 websites, free tokens",FREE,Inferway,"Qwen uncensored, free account se",https://inferway.ai/model/qwen4-35b-a3b-uncensored,Kholo,,18+
+6,"Free Uncensored Sites — 3 websites, free tokens",FREE,Malibu,"Roz 1 million free tokens, card nahi mangta",https://malibu.tech/uncensored/,Kholo,,18+
+7,Prism Download Manager — free IDM alternative,PRISM,Prism download karo,Latest release — apne computer ke hisab se file chuno,https://github.com/FortoGraphy/prism-download-manager/releases/latest,Download,"32 connections, resume, video/MP3 aur torrent. Windows, Mac aur Linux teeno par.",
+7,Prism Download Manager — free IDM alternative,PRISM,Prism — GitHub repo,FortoGraphy/prism-download-manager — source code,https://github.com/FortoGraphy/prism-download-manager,Kholo,,
+8,OpenReel Video — browser mein free video editor,OPEN,OpenReel editor kholo,Browser mein seedha editing shuru karo (Chrome/Edge best),https://openreel-3pq.pages.dev/,Kholo,"CapCut ka free alternative. Na install, na subscription, na watermark.",
+8,OpenReel Video — browser mein free video editor,OPEN,OpenReel — GitHub repo,Augani/openreel-video — source code aur desktop downloads,https://github.com/Augani/openreel-video,Kholo,,
+9,Animation Repos — animation jo AI nahi lagti,ANIMATE,anidoodle,Doodles aur loops jo khud draw hote hain,https://github.com/alexgreensh/anidoodle,Kholo,Reel mein naam liye gaye 7 repos ke links:,
+9,Animation Repos — animation jo AI nahi lagti,ANIMATE,papercraft,Code se pop-up paper scenes,https://github.com/xikhar/papercraft,Kholo,,
+9,Animation Repos — animation jo AI nahi lagti,ANIMATE,mg-styles-15,"15 motion graphics styles, prompts ke sath",https://github.com/Vincentwei1021/mg-styles-15,Kholo,,
+9,Animation Repos — animation jo AI nahi lagti,ANIMATE,Blender MCP,Claude ko Blender chalane do,https://github.com/ahujasid/mcp-for-blender,Kholo,,
+9,Animation Repos — animation jo AI nahi lagti,ANIMATE,HyperFrames,Code se video banao ya dobara banao,https://github.com/heygen-com/hyperframes,Kholo,,
+9,Animation Repos — animation jo AI nahi lagti,ANIMATE,rembg,Ek click mein background hatao,https://github.com/danielgatis/rembg,Kholo,,
+9,Animation Repos — animation jo AI nahi lagti,ANIMATE,Real-ESRGAN,Dhundli photo/video ko sharp karo,https://github.com/xinntao/Real-ESRGAN,Kholo,,
