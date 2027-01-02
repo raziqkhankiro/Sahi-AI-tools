@@ -259,7 +259,6 @@ const CLIENT_JS = `
 `;
 
 function head({ title, description, canonical, ogType = 'website', jsonLd = null, noindex = false }) {
-  const verify = String(process.env.GOOGLE_SITE_VERIFICATION || '').replace(/[^A-Za-z0-9_-]/g, '');
   return `<!DOCTYPE html>
 <html lang="ur-Latn"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -267,7 +266,8 @@ function head({ title, description, canonical, ogType = 'website', jsonLd = null
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
 <link rel="canonical" href="${esc(canonical)}">
-${verify ? `<meta name="google-site-verification" content="${verify}">\n` : ''}<meta property="og:site_name" content="Sahi AI Tools">
+<meta name="google-site-verification" content="67T0COiYlmq3Rs9kT0spAmOaM5dUVo2VJrcJGypOv2o" />
+<meta property="og:site_name" content="Sahi AI Tools">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${esc(ogType)}">
